@@ -27,10 +27,10 @@ All notable changes to this project will be documented in this file.
   - Merge base branch updates into release branches
   - Detect PR merge conflicts and comment with resolution steps
 - Updated documentation with reusable workflow consumer example and permissions guidance.
-- Published tag `version1.0.0` for the initial release; the onboarding template now references the shared repository's `@master` branch.
+- Published tag `version1.0.0` for the initial release; the onboarding template now follows the shared repository's `@main` branch.
 
 ---
 
 Notes:
-- The onboarding template references `@master` in the shared repository and passes the calling repository's PR base branch (`main` or `master`) to it. The shared repository must have a `master` branch for this reference to work.
+- The onboarding template uses `@main` for the latest shared workflow and passes the calling repository's PR base branch (`main` or `master`) to it.
 - Ensure the caller repository grants `contents: write` and `pull-requests: write` permissions to `GITHUB_TOKEN`.
