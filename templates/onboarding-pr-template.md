@@ -1,7 +1,7 @@
 # PR: Add shared release updater workflow
 
 ## Summary
-Adds a minimal caller workflow that reuses the centralized release updater from `LiamCurmideGrayBetsson/GHA_ReleaseUpdating-and-Syncing` pinned to `@version1.0.0`.
+Adds a minimal caller workflow that reuses the centralized release updater from `LiamCurmideGrayBetsson/GHA_ReleaseUpdating-and-Syncing`, following the latest changes on `@master`.
 
 ## Changes
 - Adds `.github/workflows/use-shared-release-updater.yml` to call the shared workflow
@@ -24,7 +24,7 @@ permissions:
 jobs:
   call-shared:
     if: github.event.pull_request.merged == true
-    uses: LiamCurmideGrayBetsson/GHA_ReleaseUpdating-and-Syncing/.github/workflows/update-release-branches.yml@version1.0.0
+    uses: LiamCurmideGrayBetsson/GHA_ReleaseUpdating-and-Syncing/.github/workflows/update-release-branches.yml@master
     with:
       base_branch: ${{ github.event.pull_request.base.ref }}
       merged_pr_number: ${{ github.event.pull_request.number }}
@@ -46,5 +46,5 @@ jobs:
 ## Checklist
 - [ ] Caller workflow added under `.github/workflows/`
 - [ ] Permissions set to Read and write
-- [ ] Pinned to `@version1.0.0`
+- [ ] Referencing `@master`
 - [ ] Basic test PR merged and verified
